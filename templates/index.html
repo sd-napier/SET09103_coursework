@@ -1,14 +1,16 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <script src="{{ url_for('static', filename='libs/d3.v7.min.js') }}"></script>
-        <link rel="stylesheet" href="{{url_for('static', filename ='css/main.css')}}">
-    </head>
     <body>
-        <g>
-            <div id="bar1"></div>
-            <div id="bubble1"></div>
-        </g>
-        <script type="module" src="{{ url_for('static', filename='scripts/main.js') }}"></script>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+            <ul>
+                {% for message in messages %}
+                <li>
+                    {{message | safe }}
+                </li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        {% endwith %}
     </body>
 </html>
