@@ -1,3 +1,11 @@
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
 :root {
     --colour-primary: #2563eb;
     --colour-primary-dark: #1d4ed8;
@@ -21,8 +29,6 @@ body {
     font-size: 16px;
     line-height: 1.6;
     color: var(--colour-text);
-    background-image: url('../images/Inactive_hydrothermal_vents,_Galapagos_Rift_(Expl6488_9667229132)_1920x1080.jpg');
-    background-size: cover;
     backdrop-filter: blur(4px);
     display:flex;
     flex-direction: column;
