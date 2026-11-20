@@ -14,10 +14,10 @@ def dashboards():
 
 
 @app.route("/dataset-upload")
-def dataset_upload():
-    return render_template("dataset-upload.html")
+def upload():
+    return render_template("upload.html")
 
 
 @app.route("/dataset-search")
-def dataset_search():
-    return render_template("dataset-search.html")
+def search():
+    return render_template("search.html")
