@@ -1,9 +1,40 @@
+<!DOCTYPE html>
 <html>
     <head>
-        <title>Freshwater Fish Survey Visualisatio</title>
-        <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title class = "page-title">Freshwater Fish Survey Visualisation</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css')}}">
     </head>
     <body>
-        {% block content %} {% endblock %}
+        <header class="site-header">
+        <h1 id="default-heading">
+            Freshwater Fish Survey Data Visualisation
+        </h1>
+        <nav role="navigation" aria-label="Main navigation">
+            <ul>
+                <li>
+                    <a href="{{ url_for('root')}}">Home page</a>
+                </li>
+                <li>
+                    <a href="{{ url_for('dashboards')}}">Dashboards</a>
+                </li>
+                <li>
+                    <a href="{{ url_for('dataset_upload')}}">Dataset Upload</a>
+                </li>
+                <li>
+                    <a href="{{ url_for('dataset_search')}}">Dataset Search</a>
+                </li>
+            </ul>
+        </nav>
+        </header>
+        <main>
+            {% block content %}
+            {% endblock %}
+        </main>
+        <footer class="page-footer">
+            <p>SET09103 - Web Technologies Coursework 2026</p>
+        </footer>
     </body>
+
 </html>

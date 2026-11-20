@@ -1,90 +1,204 @@
 
-*, *::before, *::after {
+/* Colour pallette */
+
+:root {
+    --colour-primary: #090302;
+    --colour-primary-dark: #000000;
+    --colour-secondary: #21897E;
+
+    --colour-text: #090302;
+    --colour-text-light: #FFFFFF;
+
+    --colour-background: #89BEFA;
+    --colour-surface: #FFFFFF;
+    --colour-border: #21897E;
+
+    --colour-success: #21897E;
+    --colour-error: #DD7230;
+
+    --colour-accent: #DD7230;
+}
+
+
+/* Global styling and reset*/
+
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-
-:root {
-    --colour-primary: #2563eb;
-    --colour-primary-dark: #1d4ed8;
-    --colour-secondary: hsl(39, 87%, 49%);
-    --colour-text: #ffffff;
-    --colour-text-light: #6b7280;
-    --colour-background: #059669;
-    --colour-surface: #f9fafb;
-    --colour-border: black;
-    --colour-success: #10b981;
-    --colour-error: #ef4444;
-}
-
-
-html, body{
-    height: 100%;
+html,
+body {
+    min-height: 100%;
 }
 
 body {
     font-family: Arial, Helvetica, sans-serif;
     font-size: 16px;
     line-height: 1.6;
+
     color: var(--colour-text);
-    backdrop-filter: blur(4px);
-    display:flex;
-    flex-direction: column;
-    min-height: 100vh;
-    
-}
+    background: var(--colour-background);
 
-main{
-    flex: 1;
-}
-
-header {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-    padding: 1rem;
-}
 
-header h1 {
-    margin: 0;
+    min-height: 100vh;
 }
 
 
-nav{
+/* Header styling*/
+
+.site-header {
     width: 100%;
+
+    background: rgba(33, 137, 126, 0.90);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border-bottom: 3px solid var(--colour-accent);
+
+    box-shadow:
+        0 4px 8px rgba(9, 3, 2, 0.15),
+        0 8px 20px rgba(9, 3, 2, 0.20);
+}
+
+
+/* Main website heading */
+
+#default-heading {
+    margin: 0;
+    padding: 1.5rem 1rem;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+
+    color: var(--colour-text-light);
+
+    text-align: center;
+    font-size: 2.5rem;
+}
+
+
+/* Navigation section */
+
+nav {
+    width: 100%;
+    padding: 0.75rem;
+
+    background: rgba(33, 137, 126, 0.85);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Navigation inside unified header */
+
+.site-header nav {
+    background: transparent;
+    box-shadow: none;
 }
 
 nav ul {
     list-style: none;
+
     display: flex;
     flex-direction: column;
+
     align-items: center;
     justify-content: center;
+
     gap: 1rem;
-    padding: 0;
-    margin: 0;
     width: 100%;
+
+    margin-bottom: 0;
 }
 
 nav a {
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
+    display: inline-block;
+
+    padding: 0.5rem 1.25rem;
+
+    color: var(--colour-text-light);
+
+    /* Individual navigation boxes */
+    background: rgba(9, 3, 2, 0.15);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
 }
 
-h1, h2, h3, h4, h5, h6 {
+nav a:visited {
+    color: var(--colour-text-light);
+}
+
+/* Navigation hover effect */
+
+nav a:hover,
+nav a.active {
+    background: var(--colour-accent);
+    color: var(--colour-text-light);
+
+    transform: translateY(-2px);
+}
+
+/* Keyboard accessibility */
+
+nav a:focus {
+    outline: 2px solid var(--colour-text-light);
+    outline-offset: 3px;
+}
+
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
     line-height: 1.2;
-    margin-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+
     text-align: center;
+    color: var(--colour-primary);
 }
 
-h1 { font-size: 2.5rem; }
-h2 { font-size: 2rem; }
-h3 { font-size: 1.5rem; }
-h4 { font-size: 1.25rem; }
+h1 {
+    font-size: 2.5rem;
+}
 
+h2 {
+    font-size: 2rem;
+}
+
+h3 {
+    font-size: 1.5rem;
+}
+
+h4 {
+    font-size: 1.25rem;
+}
+
+
+/*This part handles main content*/
+
+main {
+    flex: 1;
+    width: 100%;
+
+    padding: 2rem 1rem;
+}
 
 p {
     margin-bottom: 1rem;
@@ -92,79 +206,35 @@ p {
 }
 
 a {
-    color: var(--colour-text);
+    color: var(--colour-primary);
     text-decoration: none;
 }
 
-a:visited {
-    color: var(--colour-secondary);
-}
 
-a:focus {
-    outline: 2px solid var(--colour-primary);
-    outline-offset: 2px;
-}
-
-a.active {
-    background-color: var(--colour-primary);
-    color: white;
-}
-
-a:hover {
-    background-color: var(--colour-primary);
-    color: white;
-    text-decoration: none;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-table th, table td {
-    border: 1px solid var(--colour-border);
-    text-align: center;
-    background-color: var(--colour-background);
-    padding: 0.5rem;
-}
-
-.table-container {
-    width: 100%;
-    overflow-x: auto;
-    padding: 1rem;
-}
-
-.table-item{
-    white-space: nowrap;
-}
-
-
-.image-container {
-  display: flex;
-  justify-content: center;
-}
-
-div img {
-    max-width: 1500px;
-    height: fit-content;
-}
-
-
-form {
-    width: 100%;
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 1rem;
-}
+/* Content containers, needs refactoring since
+   it's pulled from earlier SET08101 project, won't be using same containers here */
 
 .results-container {
     max-width: 900px;
+
     margin: 2rem auto;
+    padding: 2rem;
+
     text-align: center;
+
+    background: rgba(255, 255, 255, 0.90);
+
+    border: 1px solid rgba(33, 137, 126, 0.3);
+    border-radius: 10px;
+
+    box-shadow:
+        0 4px 8px rgba(9, 3, 2, 0.10),
+        0 8px 20px rgba(9, 3, 2, 0.12);
 }
 
 .results-list {
     list-style: none;
+
     padding: 0;
     margin: 0 auto;
 }
@@ -172,37 +242,210 @@ form {
 .results-list li {
     margin: 0.5rem auto;
     padding: 0.75rem;
+
     border-radius: 6px;
+
     max-width: 600px;
+
     text-align: center;
-}
 
-/* Tablet and up (768px) */
-@media (min-width: 768px) {
-
-    nav ul {
-        flex-direction: row;
-        gap: 1.5rem;
-        width: auto;
-    }
+    background: var(--colour-surface);
 }
 
 
+/* This section handles all tables, note table headings below*/
 
-/* Desktop and above */
-@media (min-width: 1024px) {
-    main {
-        width: 100%;
-    }
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background: var(--colour-surface);
 }
+
+table th,
+table td {
+    border: 1px solid var(--colour-border);
+
+    text-align: center;
+
+    background-color: var(--colour-surface);
+
+    padding: 0.75rem;
+}
+
+/* Table headings */
+
+table th {
+    background: var(--colour-secondary);
+    color: var(--colour-text-light);
+}
+
+.table-container {
+    width: 100%;
+
+    overflow-x: auto;
+
+    padding: 1rem;
+}
+
+.table-item {
+    white-space: nowrap;
+}
+
+
+/* Forms, probably needs changing too*/
+
+form {
+    width: 100%;
+    max-width: 900px;
+
+    margin: 1.5rem auto;
+    padding: 1.5rem;
+
+    background: rgba(255, 255, 255, 0.85);
+
+    border: 1px solid rgba(33, 137, 126, 0.4);
+    border-radius: 10px;
+
+    box-shadow:
+        0 4px 12px rgba(9, 3, 2, 0.10);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: row;
+
+    align-items: center;
+
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    width: 120px;
+    flex-shrink: 0;
+
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    flex: 1 1 0%;
+    min-width: 0;
+
+    padding: 0.5rem;
+
+    border: 2px solid var(--colour-border);
+    border-radius: 5px;
+
+    font-size: 1rem;
+
+    background: var(--colour-surface);
+    color: var(--colour-primary);
+}
+
+/* Valid input state */
+
+.form-group input:valid,
+.form-group textarea:valid {
+    border-color: var(--colour-success);
+}
+
+/* Invalid input state */
+
+.form-group input:not(:placeholder-shown):invalid,
+.form-group textarea:not(:placeholder-shown):invalid {
+    border-color: var(--colour-error);
+    background-color: #fef2f2;
+}
+
+/* Focus state */
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+
+    border-color: var(--colour-accent);
+
+    box-shadow:
+        0 0 0 3px rgba(221, 114, 48, 0.2);
+}
+
+/* Form buttons */
+
+.form-group button {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Error messages */
+
+.error-message {
+    color: var(--colour-error);
+
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+
+    display: none;
+}
+
+.error-message.visible {
+    display: block;
+}
+
+/* Manually triggered invalid state */
+
+.form-group input.invalid,
+.form-group textarea.invalid {
+    border-color: var(--colour-error);
+    background-color: #fef2f2;
+}
+
+
+/* All button handling done here */
+
+button {
+    padding: 0.65rem 1.25rem;
+
+    background: var(--colour-secondary);
+    color: var(--colour-text-light);
+
+    border: none;
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+button:hover {
+    background: var(--colour-accent);
+    transform: translateY(-2px);
+}
+
+button:focus {
+    outline: 2px solid var(--colour-primary);
+    outline-offset: 3px;
+}
+
+
+/* Button groups*/
 
 .button-group {
     display: flex;
+
     justify-content: center;
     align-items: center;
+
     gap: 1rem;
 
     width: fit-content;
+
     margin: 1.5rem auto;
 }
 
@@ -219,84 +462,106 @@ form {
 }
 
 
+/* Image handling*/
 
-.form-group {
+.image-container {
     display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-
+    justify-content: center;
 }
 
-.form-group label {
-    width: 120px;
-    flex-shrink: 0;
-    font-weight: 500;
-}
-
-.form-group input,
-.form-group textarea,
-.form-group select {
-    flex: 1 1 0%;
-    min-width: 0;
-    padding: 0.5rem;
-    border: 2px solid var(--colour-border);
-    border-radius: 2px;
-    font-size: 1rem;
+div img {
+    max-width: 100%;
+    height: auto;
 }
 
 
-.form-group button {
-    margin-left: auto;
-    margin-right: auto;
-}
-
-/* Valid state */
-.form-group input:valid,
-.form-group textarea:valid {
-    border-color: var(--colour-success);
-}
-
-/* Invalid state - only after interaction */
-.form-group input:not(:placeholder-shown):invalid,
-.form-group textarea:not(:placeholder-shown):invalid {
-    border-color: var(--colour-error);
-    background-color: #fef2f2;
-}
-
-/* Focus state */
-.form-group input:focus,
-.form-group textarea:focus {
-    outline: none;
-    border-color: var(--colour-primary);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
-}
-
-.error-message {
-    color: var(--colour-error);
-    font-size: 0.875rem;
-    margin-top: 0.25rem;
-    display: none;
-}
-
-.error-message.visible {
-    display: block;
-}
-
-.form-group input.invalid,
-.form-group textarea.invalid {
-    border-color: var(--colour-error);
-    background-color: #fef2f2;
-}
+/* Footer handling */
 
 .page-footer {
-    flex-direction: column;
-    text-align: center;
     margin-top: auto;
-    bottom: 0;
+
     width: 100%;
-    flex-grow: 0;
-    flex-shrink: 0;
-    
+
+    padding: 1.25rem;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    color: var(--colour-text-light);
+
+    background: rgba(33, 137, 126, 0.90);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border-top: 3px solid var(--colour-accent);
+
+    box-shadow:
+        0 -4px 8px rgba(9, 3, 2, 0.15),
+        0 -8px 20px rgba(9, 3, 2, 0.20);
+}
+
+.page-footer p {
+    margin: 0;
+}
+
+
+/* Responsive design here*/
+
+/* Tablet and above */
+
+@media (min-width: 768px) {
+
+    nav ul {
+        flex-direction: row;
+
+        gap: 1.5rem;
+
+        width: auto;
+    }
+
+}
+
+
+/* Desktop and above */
+
+@media (min-width: 1024px) {
+
+    main {
+        width: 100%;
+    }
+
+}
+
+
+/* Smaller screens */
+
+@media (max-width: 600px) {
+
+    #default-heading {
+        font-size: 1.8rem;
+        padding: 1rem;
+    }
+
+    .form-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-group label {
+        width: 100%;
+    }
+
+    .results-container {
+        padding: 1rem;
+        margin: 1rem auto;
+    }
+
+    .button-group {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
 }
