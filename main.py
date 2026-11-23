@@ -22,6 +22,10 @@ def dashboards():
 def dashboards_map():
     return render_template("map.html")
 
+@app.route("/dashboards/fish_sizes")
+def dashboards_fish_sizes():
+    return render_template("fish_sizes.html")
+
 
 @app.route("/dataset-upload")
 def upload():
@@ -60,4 +64,9 @@ def get_fish_sizes():
     fish_size_data = pd.read_sql_query(query, conn)
     json_size_data = jsonify(fish_size_data)
     conn.close()
+
+    """This bit needs some clarification. Because pandas/pd
+        reads queries as dataframes, need to convert to a dictionary
+        using to_dict, and then 'orient="records"' ensures that every row
+        is returned as a single data item/row"""
     return json_size_data.to_dict(orient="records")
