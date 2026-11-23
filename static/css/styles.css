@@ -152,6 +152,14 @@ nav a.active {
     transform: translateY(-2px);
 }
 
+
+/*Maps section*/
+
+#map{
+    max-width: 100%;
+    margin: 0 auto;
+}
+
 /* Keyboard accessibility */
 
 nav a:focus {
