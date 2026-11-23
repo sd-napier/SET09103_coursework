@@ -10,8 +10,8 @@ def initial_data_ingest():
 
     #This part creates a connection to the database
 
-    DB = 'var/database.db'
-    conn = sqlite3.connect(DB)
+    db_location = 'var/database.db'
+    conn = sqlite3.connect(db_location)
 
     #This part takes the dataframes parsed from the first part of the code,
     #and does two things: creates the appropriate schema and tables using pandas,followed by inserting the data into database.db
