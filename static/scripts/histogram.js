@@ -1,4 +1,3 @@
-/*
 // set the dimensions and margins of the graph
 var margin = {top: 10, right: 30, bottom: 30, left: 40},
     width = 460 - margin.left - margin.right,
@@ -14,8 +13,12 @@ var svg = d3.select("#histogram")
           "translate(" + margin.left + "," + margin.top + ")");
 
 // get the data
-const data = d3.json("/api/fish_sizes", init)
-for 
+
+async function fetchJSONData(){
+  const data = await d3.json("/api/fish_sizes");
+  console.log(data);
+  return data;
+}
 
   // X axis: scale and draw:
   var x = d3.scaleLinear()
@@ -51,8 +54,9 @@ for
         .attr("width", function(d) { return x(d.x1) - x(d.x0) -1 ; })
         .attr("height", function(d) { return height - y(d.length); })
         .style("fill", "#69b3a2")
-        */
-fetch("/api/fish_sizes")
+
+
+/* fetch("/api/fish_sizes")
   .then(response => response.json())
   .then(data => {
     // Print interactive object to browser console
@@ -60,4 +64,4 @@ fetch("/api/fish_sizes")
 
     // Pretty-print as a formatted string (2-space indentation)
     console.log(JSON.stringify(data, null, 2));
-  });
+  }); */

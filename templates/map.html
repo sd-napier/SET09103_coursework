@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-<h2 class = "page-heading">Dashboards</h2>
+<!--Tried using the CSS below as a file, but it pulls a ton of images from CDN which isn't feasible localy -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.css">
 <script type="importmap">
     {
@@ -10,5 +10,7 @@
     }
 </script>
 <div id="map" style="height: 700px; width: 700px;"></div>
+<!-- Load D3 BEFORE maps.js, otherwise it won't load at all  -->
+<script src="{{ url_for('static', filename='libs/leaflet/d3.v7.min.js') }}""></script>
 <script type="module" src="{{ url_for('static', filename='scripts/maps.js') }}"></script>
 {% endblock %}

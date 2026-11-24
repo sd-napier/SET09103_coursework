@@ -7,23 +7,6 @@ resolution-markers = [
     "sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 
-[manifest]
-members = [
-    "env",
-    "set09103-coursework",
-]
-
-[[package]]
-name = "env"
-version = "0.1.0"
-source = { editable = "env" }
-dependencies = [
-    { name = "pandas" },
-]
-
-[package.metadata]
-requires-dist = [{ name = "pandas", specifier = ">=3.1.1" }]
-
 [[package]]
 name = "numpy"
 version = "2.5.5"

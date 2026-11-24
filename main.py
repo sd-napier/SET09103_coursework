@@ -1,4 +1,7 @@
 from flask import Flask, g, url_for, render_template, request, jsonify
+from pyproj import Transformer
+from logging.handlers import RotatingFileHandler
+
 import json
 import sqlite3
 import initial_ingest
@@ -6,9 +9,14 @@ import pandas as pd
 import configparser
 import logging
 
-from logging.handlers import RotatingFileHandler
 
-database_location = "var/database.db"
+
+
+
+def connect_to_db():
+    database_location = "var/database.db"
+    conn = sqlite3.connect(database_location)
+    return conn
 
 app = Flask(__name__)
 app.secret_key = 'y5de1b65b9aac2d1d128abb1a795fa46b18ad0a2d873d88dc202ac593a55676c8ad'
@@ -50,10 +58,9 @@ def get_map_data()
 #Getter API that sends joined data to fish_sizes.html
 @app.route("/api/fish_sizes", methods=['GET'])
 def get_fish_sizes():
-    conn = sqlite3.connect(database_location)
-
+    connect_to_db()
     query = """
-        SELECT
+        SELECT DISTINCT
             lengths.SITE_ID,
             sites.SITE_NAME,
             sites.REGION,
@@ -74,7 +81,7 @@ def get_fish_sizes():
     using to_dict, and then 'orient="records"' ensures that every row
     is returned as a single data item/row"""
 
-    json_size_data = fish_size_data.to_dict(orient="records")
+    json_size_data = fish_size_data.to_dict(orient='records')
     return_data = jsonify(json_size_data)
 
     conn.close()
@@ -82,6 +89,105 @@ def get_fish_sizes():
     return return_data
 
 
+@app.route("/dashboards/locations")
+def locations():
+    return render_template("maps.html")
+
+
+#API to pull location data and return it
+@app.route("/apis/get_locations", methods=['GET'])
+def get_locations():
+    conn = connect_to_db()
+
+    query = """
+        SELECT
+            sites.SITE_ID,
+            sites.SITE_NAME,
+            sites.SITE_RANKED_EASTING,
+            sites.SITE_RANKED_NORTHING,
+            lengths.SPECIES_NAME
+        FROM lengths
+        INNER JOIN sites
+            ON lengths.SITE_ID = sites.SITE_ID
+        WHERE lengths.FISH_LENGTH IS NOT NULL
+    """
+
+    locations = pd.read_sql_query(query, conn)
+    conn.close()
+
+    """This bit needs some clarification. Because pandas/pd
+    reads queries as dataframes, need to convert to a dictionary
+    using to_dict, and then 'orient="records"' ensures that every row
+    is returned as a single data item/row"""
+
+    json_location_data = locations.to_dict(orient='records')
+
+    #Using pyproj (Transformer) here to transform coordinates from easting and northing to
+    #longitude and latitude, which is required by D3.js
+
+    transformer = Transformer.from_crs("EPSG:27700", "EPSG:4326", always_xy=True)
+    
+    # Loop through the list of records (dictionaries)
+    for row in json_location_data:
+        lon, lat = transformer.transform(
+            row['SITE_RANKED_EASTING'], 
+            row['SITE_RANKED_NORTHING']
+        )
+        row['latitude'] = lat
+        row['longitude'] = lon
+
+    return jsonify(json_location_data)
+
+
+#Whittle down the search terms here, keep it as a cursory search. Do the same for the two other tables
+@app.route("/search", methods=["GET", "POST"])
+def search_vents():
+    results = []
+    
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+        location = request.form.get("location", "").strip()
+        vent_type = request.form.get("type", "").strip()
+        min_depth = request.form.get("min_depth", "").strip()
+        max_depth = request.form.get("max_depth", "").strip()
+        min_year = request.form.get("min_year", "").strip()
+        max_year = request.form.get("max_year", "").strip()
+
+        query = "SELECT id, name, location, type, depth_metres, discovery_year FROM vents WHERE 1=1"
+        parameters = []
+
+        if name:
+            query += " AND name LIKE ?"
+            parameters.append(f"%{name}%")
+        if location:
+            query += " AND location LIKE ?"
+            parameters.append(f"%{location}%")
+        if vent_type:
+            query += " AND type = ?"
+            parameters.append(vent_type)
+        if min_depth:
+            query += " AND depth_metres >= ?"
+            parameters.append(float(min_depth))
+        if max_depth:
+            query += " AND depth_metres <= ?"
+            parameters.append(float(max_depth))
+        if min_year:
+            query += " AND discovery_year >= ?"
+            parameters.append(int(min_year))
+        if max_year:
+            query += " AND discovery_year <= ?"
+            parameters.append(int(max_year))
+
+            connect_to_db()
+            conn.row_factory = sqlite3.Row
+            cursor = conn.cursor()
+            cursor.execute(query, parameters)
+            results = cursor.fetchall()
+
+    # Pass 'results' (and 'request.form' if you want to keep search boxes filled)
+    return render_template("results.html", vents=results)
+
+#Pulled from Lab 5 (attributed to Dr Simon Wells)
 def init(app):
     config = configparser.ConfigParser()
 
