@@ -1,10 +1,11 @@
+/*
 // set the dimensions and margins of the graph
 var margin = {top: 10, right: 30, bottom: 30, left: 40},
     width = 460 - margin.left - margin.right,
     height = 400 - margin.top - margin.bottom;
 
 // append the svg object to the body of the page
-var svg = d3.select("#my_dataviz")
+var svg = d3.select("#histogram")
   .append("svg")
     .attr("width", width + margin.left + margin.right)
     .attr("height", height + margin.top + margin.bottom)
@@ -14,6 +15,7 @@ var svg = d3.select("#my_dataviz")
 
 // get the data
 const data = d3.json("/api/fish_sizes", init)
+for 
 
   // X axis: scale and draw:
   var x = d3.scaleLinear()
@@ -49,3 +51,13 @@ const data = d3.json("/api/fish_sizes", init)
         .attr("width", function(d) { return x(d.x1) - x(d.x0) -1 ; })
         .attr("height", function(d) { return height - y(d.length); })
         .style("fill", "#69b3a2")
+        */
+fetch("/api/fish_sizes")
+  .then(response => response.json())
+  .then(data => {
+    // Print interactive object to browser console
+    console.log(data);
+
+    // Pretty-print as a formatted string (2-space indentation)
+    console.log(JSON.stringify(data, null, 2));
+  });
