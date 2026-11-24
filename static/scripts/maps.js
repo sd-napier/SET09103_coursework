@@ -34,6 +34,32 @@ const svg = d3.select(map.getPanes().overlayPane)
 
 const g = svg.append("g").attr("class", "leaflet-zoom-hide");
 
+
+
+const tooltip = d3.select("#map")
+    .append("div")
+    .style("position", "absolute")
+    .style("text-align", "center")
+    .style("padding", "15px")
+    .style("font", "12px sans-serif")
+    .style("background", "#03bafc")
+    .style("border", "0px")
+    .style("border-radius", "8px")
+    .style("font-size", "12px");
+
+const mouseover = function(event, d) {
+    tooltip.style("opacity", 1)
+}
+var mousemove = function(event, d) {
+    tooltip
+    .html(d.SPECIES_NAME + "<br>" + "long: " + d.longitude + "<br>" + "lat: " + d.latitude)
+    .style("left", (event.x)/2 + "px")
+    .style("top", (event.y)/2 - 30 + "px")
+}
+var mouseleave = function(event, d) {
+    tooltip.style("opacity", 0)
+}
+
 g.selectAll("circle")
   .data(markers)
   .enter()
@@ -44,7 +70,11 @@ g.selectAll("circle")
     .style("fill", "red")
     .attr("stroke", "red")
     .attr("stroke-width", 3)
-    .attr("fill-opacity", 0.4);
+    .attr("fill-opacity", 0.4)
+    .on("mouseover", mouseover)
+    .on("mousemove", mousemove)
+    .on("mouseleave", mouseleave);
+
 
 
 function update() {

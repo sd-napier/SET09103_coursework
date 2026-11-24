@@ -98,7 +98,7 @@ def get_locations():
     conn = connect_to_db()
 
     query = """
-        SELECT DISTINCT
+        SELECT
             sites.SITE_ID,
             sites.SITE_NAME,
             sites.SITE_RANKED_EASTING,
