@@ -140,6 +140,13 @@ a:link {
     margin: 0 auto;
 }
 
+/*Grapsh section*/
+
+#histogram{
+        max-width: 100%;
+    margin: 0 auto;
+}
+
 /* Keyboard accessibility */
 
 nav a:focus {

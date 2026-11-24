@@ -40,11 +40,12 @@ g.selectAll("circle")
   .append("circle")
     .attr("cx", d => map.latLngToLayerPoint([d.latitude, d.longitude]).x)
     .attr("cy", d => map.latLngToLayerPoint([d.latitude, d.longitude]).y)
-    .attr("r", 14)
+    .attr("r", 10)
     .style("fill", "red")
     .attr("stroke", "red")
     .attr("stroke-width", 3)
     .attr("fill-opacity", 0.4);
+
 
 function update() {
   g.selectAll("circle")

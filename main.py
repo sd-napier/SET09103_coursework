@@ -56,9 +56,9 @@ def get_map_data()
 """
 
 #Getter API that sends joined data to fish_sizes.html
-@app.route("/api/fish_sizes", methods=['GET'])
+@app.route("/apis/fish_sizes", methods=['GET'])
 def get_fish_sizes():
-    connect_to_db()
+    conn = connect_to_db()
     query = """
         SELECT DISTINCT
             lengths.SITE_ID,
@@ -75,6 +75,7 @@ def get_fish_sizes():
     """
 
     fish_size_data = pd.read_sql_query(query, conn)
+    conn.close()
 
     """This bit needs some clarification. Because pandas/pd
     reads queries as dataframes, need to convert to a dictionary
@@ -83,9 +84,6 @@ def get_fish_sizes():
 
     json_size_data = fish_size_data.to_dict(orient='records')
     return_data = jsonify(json_size_data)
-
-    conn.close()
-
     return return_data
 
 
@@ -100,7 +98,7 @@ def get_locations():
     conn = connect_to_db()
 
     query = """
-        SELECT
+        SELECT DISTINCT
             sites.SITE_ID,
             sites.SITE_NAME,
             sites.SITE_RANKED_EASTING,
