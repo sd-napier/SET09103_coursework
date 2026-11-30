@@ -9,7 +9,10 @@
         }
     }
 </script>
-<div id="map" style="height: 700px; width: 700px;"></div>
+<div class="map-container" >
+    <div id="map"></div>
+</div>
+</div>
 <!-- Load D3 BEFORE maps.js, otherwise it won't load at all  -->
 <script src="{{ url_for('static', filename='libs/leaflet/d3.v7.min.js') }}""></script>
 <script type="module" src="{{ url_for('static', filename='scripts/maps.js') }}"></script>
