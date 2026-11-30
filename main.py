@@ -23,15 +23,21 @@ app.secret_key = 'y5de1b65b9aac2d1d128abb1a795fa46b18ad0a2d873d88dc202ac593a5567
 
 @app.route("/")
 def root():
+    this_route = url_for('root')
+    app.logger.info(this_route)
     return render_template("index.html")
 
 
 @app.route("/dashboards")
 def dashboards():
+    this_route = url_for('dashboards')
+    app.logger.info(this_route)
     return render_template("dashboards.html")
 
 @app.route("/dashboards/map")
 def dashboards_map():
+    this_route = url_for('dashboards_map')
+    app.logger.info(this_route)
     return render_template("map.html")
 
 @app.route("/dashboards/fish_sizes")
@@ -40,6 +46,11 @@ def dashboards_fish_sizes():
     app.logger.info(this_route)
     return render_template("fish_sizes.html")
 
+@app.route("/dashboards/diversity")
+def dashboards_diversity():
+    this_route = url_for('dashboards_diversity')
+    app.logger.info(this_route)
+    return render_template("diversity.html")
 
 @app.route("/dataset-upload")
 def upload():
@@ -84,6 +95,45 @@ def get_fish_sizes():
 
     json_size_data = fish_size_data.to_dict(orient='records')
     return_data = jsonify(json_size_data)
+    return return_data
+
+
+#Getter API that sends joined data to fish_sizes.html
+@app.route("/apis/diversity", methods=['GET'])
+def get_diversity():
+    conn = connect_to_db()
+    query = """
+        SELECT
+            sites.SITE_NAME AS site,
+            counts.SPECIES_NAME AS species,
+            SUM(counts.ALL_RUNS) AS fish_count
+        FROM counts
+        INNER JOIN sites
+            ON counts.SITE_ID = sites.SITE_ID
+        WHERE counts.SPECIES_NAME IS NOT NULL
+            AND counts.ALL_RUNS IS NOT NULL
+        GROUP BY
+            sites.SITE_NAME,
+            counts.SPECIES_NAME
+    """
+
+    fish_diversity = pd.read_sql_query(query, conn)
+    conn.close()
+
+  # Convert from rows of site/species/count into columns per species
+    chart_data = fish_diversity.pivot(
+        index="site",
+        columns="species",
+        values="fish_count"
+    ).fillna(0).reset_index()
+
+    """This bit needs some clarification. Because pandas/pd
+    reads queries as dataframes, need to convert to a dictionary
+    using to_dict, and then 'orient="records"' ensures that every row
+    is returned as a single data item/row"""
+
+    json_diversity = fish_diversity.to_dict(orient='records')
+    return_data = jsonify(json_diversity)
     return return_data
 
 

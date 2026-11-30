@@ -133,28 +133,22 @@ a:link {
 }
 
 
-/*Maps section*/
+/*Charts section*/
 
-#map {
+#chart {
     width: 100%;
     max-width: 900px;
     height: 700px;
     margin: 0 auto;
 }
 
-.map-container {
+.chart-container {
     display: flex;
     justify-content: center;
     align-items: center;
     width: 100%;
 }
 
-/*Grapsh section*/
-
-#histogram{
-        max-width: 100%;
-    margin: 0 auto;
-}
 
 /* Keyboard accessibility */
 
