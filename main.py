@@ -40,12 +40,6 @@ def dashboards():
     app.logger.info("Selected dashboard chart: " + chart)
     return render_template("dashboards.html", chart=chart)
 
-#Dataset export route
-@app.route("/dataset-export")
-def export():
-    this_route = url_for('export')
-    app.logger.info(this_route)
-    return render_template("export.html")
 
 #API that returns joined species diversity data
 @app.route("/apis/diversity", methods=['GET'])
