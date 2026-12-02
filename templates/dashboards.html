@@ -33,7 +33,7 @@
     <div class="Content">
         {% if chart == "diversity" %}
             <div id="stacked_chart"></div>
-            <script src="{{ url_for('static', filename='libs/leaflet/d3.v7.min.js') }}"></script>
+            <script src="{{ url_for('static', filename='libs/d3.v7.min.js') }}"></script>
             <script src="{{ url_for('static', filename='libs/popper.v2.min.js') }}"></script>
             <script src="{{ url_for('static', filename='libs/tippy.v6.min.js') }}">
             </script>
@@ -49,7 +49,7 @@
                 }
             </script>
             <div id="chart"></div>
-            <script src="{{ url_for('static', filename='libs/leaflet/d3.v7.min.js') }}">
+            <script src="{{ url_for('static', filename='libs/d3.v7.min.js') }}">
             </script>
             <script src="{{ url_for('static', filename='libs/popper.v2.min.js') }}">
             </script>

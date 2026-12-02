@@ -11,8 +11,11 @@ import logging
 
 
 def connect_to_db():
-    database_location = "var/database.db"
-    conn = sqlite3.connect(database_location)
+    try:
+        database_location = "var/database.db"
+        conn = sqlite3.connect(database_location)
+    except:
+        flash("Could not connect to database")
     return conn
 
 app = Flask(__name__)
@@ -48,7 +51,7 @@ def upload():
 def search():
     return render_template("search.html")
 
-#Getter API that sends joined data to diversity.html
+#API that returns joined species diversity data
 @app.route("/apis/diversity", methods=['GET'])
 def get_diversity():
     conn = connect_to_db()
@@ -66,24 +69,15 @@ def get_diversity():
             sites.SITE_NAME,
             counts.SPECIES_NAME
     """
-
     fish_diversity = pd.read_sql_query(query, conn)
     conn.close()
-
     """This bit needs some clarification. Because pandas/pd
     reads queries as dataframes, need to convert to a dictionary
     using to_dict, and then 'orient="records"' ensures that every row
     is returned as a single data item/row"""
-
     json_diversity = fish_diversity.to_dict(orient='records')
     return_data = jsonify(json_diversity)
     return return_data
-
-
-""" @app.route("/dashboards/locations")
-def locations():
-    return render_template("maps.html") """
-
 
 #API to pull location data and return it
 @app.route("/apis/get_locations", methods=['GET'])
@@ -102,7 +96,6 @@ def get_locations():
             ON lengths.SITE_ID = sites.SITE_ID
         WHERE lengths.FISH_LENGTH IS NOT NULL
     """
-
     locations = pd.read_sql_query(query, conn)
     conn.close()
 
@@ -110,12 +103,10 @@ def get_locations():
     reads queries as dataframes, need to convert to a dictionary
     using to_dict, and then 'orient="records"' ensures that every row
     is returned as a single data item/row"""
-
     json_location_data = locations.to_dict(orient='records')
 
     #Using pyproj (Transformer) here to transform coordinates from easting and northing to
     #longitude and latitude, which is required by D3.js
-
     transformer = Transformer.from_crs("EPSG:27700", "EPSG:4326", always_xy=True)
     
     # Loop through the list of records (dictionaries)
@@ -126,66 +117,15 @@ def get_locations():
         )
         row['latitude'] = lat
         row['longitude'] = lon
-
     return jsonify(json_location_data)
 
-
-#Whittle down the search terms here, keep it as a cursory search. Do the same for the two other tables
-@app.route("/search", methods=["GET", "POST"])
-def search_vents():
-    results = []
-    
-    if request.method == "POST":
-        name = request.form.get("name", "").strip()
-        location = request.form.get("location", "").strip()
-        vent_type = request.form.get("type", "").strip()
-        min_depth = request.form.get("min_depth", "").strip()
-        max_depth = request.form.get("max_depth", "").strip()
-        min_year = request.form.get("min_year", "").strip()
-        max_year = request.form.get("max_year", "").strip()
-
-        query = "SELECT id, name, location, type, depth_metres, discovery_year FROM vents WHERE 1=1"
-        parameters = []
-
-        if name:
-            query += " AND name LIKE ?"
-            parameters.append(f"%{name}%")
-        if location:
-            query += " AND location LIKE ?"
-            parameters.append(f"%{location}%")
-        if vent_type:
-            query += " AND type = ?"
-            parameters.append(vent_type)
-        if min_depth:
-            query += " AND depth_metres >= ?"
-            parameters.append(float(min_depth))
-        if max_depth:
-            query += " AND depth_metres <= ?"
-            parameters.append(float(max_depth))
-        if min_year:
-            query += " AND discovery_year >= ?"
-            parameters.append(int(min_year))
-        if max_year:
-            query += " AND discovery_year <= ?"
-            parameters.append(int(max_year))
-
-            connect_to_db()
-            conn.row_factory = sqlite3.Row
-            cursor = conn.cursor()
-            cursor.execute(query, parameters)
-            results = cursor.fetchall()
-
-    # Pass 'results' (and 'request.form' if you want to keep search boxes filled)
-    return render_template("results.html", vents=results)
 
 #Pulled from Lab 5 (attributed to Dr Simon Wells)
 def init(app):
     config = configparser.ConfigParser()
-
     try:
         config_location = "etc/logging.cfg"
         config.read(config_location)
-
         app.config['log_file'] = config.get("logging", "name")
         app.config['log_location'] = config.get("logging", "location")
         app.config['log_level'] = config.get("logging", "level")
