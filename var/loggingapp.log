@@ -507,3 +507,56 @@ INFO | 2026-12-02 17:05:23,993 | main | dashboards | Template(strings=('Dashboar
 INFO | 2026-12-02 17:05:23,993 | main | dashboards | Selected dashboard chart: diversity
 INFO | 2026-12-02 17:05:24,817 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
 INFO | 2026-12-02 17:05:24,817 | main | dashboards | Selected dashboard chart: map
+INFO | 2026-12-02 17:13:57,605 | main | root | /
+INFO | 2026-12-02 17:13:59,125 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
+INFO | 2026-12-02 17:13:59,125 | main | dashboards | Selected dashboard chart: diversity
+INFO | 2026-12-02 17:14:00,497 | main | root | /
+INFO | 2026-12-02 17:14:01,037 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
+INFO | 2026-12-02 17:14:01,037 | main | dashboards | Selected dashboard chart: diversity
+INFO | 2026-12-02 17:14:02,673 | main | root | /
+INFO | 2026-12-02 17:17:07,150 | main | root | /
+INFO | 2026-12-02 17:17:15,435 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
+INFO | 2026-12-02 17:17:15,435 | main | dashboards | Selected dashboard chart: diversity
+INFO | 2026-12-02 17:17:24,482 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
+INFO | 2026-12-02 17:17:24,482 | main | dashboards | Selected dashboard chart: diversity
+INFO | 2026-12-02 17:17:25,224 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
+INFO | 2026-12-02 17:17:25,224 | main | dashboards | Selected dashboard chart: map
+INFO | 2026-12-02 17:22:52,736 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
+INFO | 2026-12-02 17:22:52,736 | main | dashboards | Selected dashboard chart: map
+INFO | 2026-12-02 17:22:56,288 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
+INFO | 2026-12-02 17:22:56,288 | main | dashboards | Selected dashboard chart: map
+INFO | 2026-12-02 17:22:57,196 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
+INFO | 2026-12-02 17:22:57,196 | main | dashboards | Selected dashboard chart: diversity
+INFO | 2026-12-02 17:22:58,959 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
+INFO | 2026-12-02 17:22:58,959 | main | dashboards | Selected dashboard chart: map
+INFO | 2026-12-02 17:24:09,768 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
+INFO | 2026-12-02 17:24:09,769 | main | dashboards | Selected dashboard chart: diversity
+INFO | 2026-12-02 17:24:11,750 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
+INFO | 2026-12-02 17:24:11,751 | main | dashboards | Selected dashboard chart: diversity
+INFO | 2026-12-02 17:24:14,420 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
+INFO | 2026-12-02 17:24:14,420 | main | dashboards | Selected dashboard chart: map
+INFO | 2026-12-02 17:24:15,379 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
+INFO | 2026-12-02 17:24:15,379 | main | dashboards | Selected dashboard chart: diversity
+INFO | 2026-12-02 17:24:16,427 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
+INFO | 2026-12-02 17:24:16,427 | main | dashboards | Selected dashboard chart: map
+INFO | 2026-12-02 17:24:19,143 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
+INFO | 2026-12-02 17:24:19,143 | main | dashboards | Selected dashboard chart: diversity
+INFO | 2026-12-02 17:25:18,057 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
+INFO | 2026-12-02 17:25:18,057 | main | dashboards | Selected dashboard chart: diversity
+INFO | 2026-12-02 17:25:19,370 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
+INFO | 2026-12-02 17:25:19,370 | main | dashboards | Selected dashboard chart: map
+INFO | 2026-12-02 17:25:19,865 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
+INFO | 2026-12-02 17:25:19,865 | main | dashboards | Selected dashboard chart: diversity
+INFO | 2026-12-02 17:39:24,056 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
+INFO | 2026-12-02 17:39:24,056 | main | dashboards | Selected dashboard chart: diversity
+INFO | 2026-12-02 17:39:26,432 | main | root | /
+INFO | 2026-12-02 17:39:52,115 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
+INFO | 2026-12-02 17:39:52,115 | main | dashboards | Selected dashboard chart: diversity
+INFO | 2026-12-02 17:41:23,499 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
+INFO | 2026-12-02 17:41:23,500 | main | dashboards | Selected dashboard chart: diversity
+INFO | 2026-12-02 17:41:26,249 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
+INFO | 2026-12-02 17:41:26,249 | main | dashboards | Selected dashboard chart: map
+INFO | 2026-12-02 17:41:27,134 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
+INFO | 2026-12-02 17:41:27,134 | main | dashboards | Selected dashboard chart: diversity
+INFO | 2026-12-02 17:42:14,175 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
+INFO | 2026-12-02 17:42:14,175 | main | dashboards | Selected dashboard chart: map

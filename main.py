@@ -11,7 +11,6 @@ import logging
 
 
 app = Flask(__name__)
-app.secret_key = 'y5de1b65b9aac2d1d128abb1a795fa46b18ad0a2d873d88dc202ac593a55676c8ad'
 
 #Database connector for dashboards and dataset export
 def connect_to_db():
@@ -124,7 +123,6 @@ def init (app):
         app.config['log_level'] = config.get("logging", "level")
     except :
         print ("Could not read configs from: ", config_location)
-init (app)
 
 #Handles log rotation
 def logs(app):
