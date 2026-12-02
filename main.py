@@ -10,9 +10,6 @@ import configparser
 import logging
 
 
-
-
-
 def connect_to_db():
     database_location = "var/database.db"
     conn = sqlite3.connect(database_location)
@@ -32,7 +29,8 @@ def root():
 def dashboards():
     this_route = url_for('dashboards')
     app.logger.info(this_route)
-    return render_template("dashboards.html")
+    chart = request.args.get("chart", "diversity")
+    return render_template("dashboards.html", chart=chart)
 
 @app.route("/dashboards/map")
 def dashboards_map():
@@ -40,17 +38,6 @@ def dashboards_map():
     app.logger.info(this_route)
     return render_template("map.html")
 
-@app.route("/dashboards/fish_sizes")
-def dashboards_fish_sizes():
-    this_route = url_for('dashboards_fish_sizes')
-    app.logger.info(this_route)
-    return render_template("fish_sizes.html")
-
-@app.route("/dashboards/diversity")
-def dashboards_diversity():
-    this_route = url_for('dashboards_diversity')
-    app.logger.info(this_route)
-    return render_template("diversity.html")
 
 @app.route("/dataset-upload")
 def upload():
@@ -61,44 +48,7 @@ def upload():
 def search():
     return render_template("search.html")
 
-"""
-@app.route("api/get_map")
-def get_map_data()
-"""
-
-#Getter API that sends joined data to fish_sizes.html
-@app.route("/apis/fish_sizes", methods=['GET'])
-def get_fish_sizes():
-    conn = connect_to_db()
-    query = """
-        SELECT DISTINCT
-            lengths.SITE_ID,
-            sites.SITE_NAME,
-            sites.REGION,
-            lengths.SURVEY_ID,
-            lengths.EVENT_DATE,
-            lengths.SPECIES_NAME,
-            lengths.FISH_LENGTH
-        FROM lengths
-        INNER JOIN sites
-            ON lengths.SITE_ID = sites.SITE_ID
-        WHERE lengths.FISH_LENGTH IS NOT NULL
-    """
-
-    fish_size_data = pd.read_sql_query(query, conn)
-    conn.close()
-
-    """This bit needs some clarification. Because pandas/pd
-    reads queries as dataframes, need to convert to a dictionary
-    using to_dict, and then 'orient="records"' ensures that every row
-    is returned as a single data item/row"""
-
-    json_size_data = fish_size_data.to_dict(orient='records')
-    return_data = jsonify(json_size_data)
-    return return_data
-
-
-#Getter API that sends joined data to fish_sizes.html
+#Getter API that sends joined data to diversity.html
 @app.route("/apis/diversity", methods=['GET'])
 def get_diversity():
     conn = connect_to_db()
@@ -120,13 +70,6 @@ def get_diversity():
     fish_diversity = pd.read_sql_query(query, conn)
     conn.close()
 
-  # Convert from rows of site/species/count into columns per species
-    chart_data = fish_diversity.pivot(
-        index="site",
-        columns="species",
-        values="fish_count"
-    ).fillna(0).reset_index()
-
     """This bit needs some clarification. Because pandas/pd
     reads queries as dataframes, need to convert to a dictionary
     using to_dict, and then 'orient="records"' ensures that every row
@@ -137,9 +80,9 @@ def get_diversity():
     return return_data
 
 
-@app.route("/dashboards/locations")
+""" @app.route("/dashboards/locations")
 def locations():
-    return render_template("maps.html")
+    return render_template("maps.html") """
 
 
 #API to pull location data and return it

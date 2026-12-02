@@ -56,6 +56,20 @@ body {
         0 8px 20px rgba(9, 3, 2, 0.20);
 }
 
+/* Centering list in body content*/
+/* Centre the list as a block */
+article ul {
+    width: fit-content;
+    margin: 0 auto 1rem;
+    padding-left: 1.5rem;
+    text-align: left;
+}
+
+/* Space out individual list items */
+article li {
+    margin-bottom: 0.5rem;
+}
+
 
 /* Main website heading */
 
@@ -127,34 +141,93 @@ nav a.active {
     transform: translateY(-2px);
 }
 
+
+
+
+
 /*External link section*/
 a:link {
     color: #6900ff;
 }
 
 
-/*Charts section*/
+/* This section contains three grid columns for sidebars,
+* nav buttons and the main content area/charts area.
+* Defined with https://grid.layoutit.com/
+*/
 
-#chart {
+.container {  
+  display: grid;
+    grid-template-columns: minmax(160px, 1fr) minmax(0, 900px) minmax(160px, 1fr);
+    gap: 1rem;
     width: 100%;
-    max-width: 900px;
-    height: 700px;
-    margin: 0 auto;
+    align-items: start;
+    grid-template-areas:
+    ". . ."
+    "Buttons Content Sidebar"
+    ". . .";
 }
 
-.chart-container {
+.Content{ 
+    grid-area: Content;
     display: flex;
     justify-content: center;
-    align-items: center;
     width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    }
+
+.Sidebar {
+    grid-area: Sidebar;
+    }
+
+.Buttons {
+    grid-area: Buttons;
+    display: block;
+}
+
+.Buttons a{
+    display: block;
+    padding: 0.5rem 1.25rem;
+}
+
+
+/* Leaflet container */
+
+.leaflet-overlay-pane svg {
+    pointer-events: none;
+}
+
+.leaflet-overlay-pane circle {
+    pointer-events: all;
 }
 
 
 /* Keyboard accessibility */
 
 nav a:focus {
-    outline: 2px solid var(--colour-text-light);
+    outline: 2px solid var(--colour--light);
     outline-offset: 3px;
+}
+
+
+/* Highlighted stacked chart bars */
+rect.bar.highlight {
+    stroke: #282828;
+    stroke-width: 2px;
+}
+
+/* Highlighted map markers */
+circle.fish-marker.highlight {
+    stroke: #282828;
+    stroke-width: 4px;
+    fill-opacity: 0.8;
+}
+
+/* Tippy.js tooltip appearance */
+.tippy-box {
+    font-size: 13px;
+    border-radius: 6px;
 }
 
 
@@ -479,7 +552,6 @@ div img {
 
 
 /* Smaller screens */
-
 @media (max-width: 600px) {
     #default-heading {
         font-size: 1.8rem;
