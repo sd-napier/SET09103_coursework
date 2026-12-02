@@ -162,7 +162,7 @@ class FishMap {
                     [d.latitude, d.longitude]
                 ).y
             );
-        }
+            }
 
     // This part highlights the markers on the map
     highlightMarkers(speciesNames = []) {
@@ -181,16 +181,13 @@ class FishMap {
         this.#addEvents();
         }
     setOverMarker(callback) {
-
         this.#over = callback;
         this.#addEvents();
         }
     setOutMarker(callback) {
-
         this.#out = callback;
         this.#addEvents();
         }
-
     // Setter for the tooltip, crucial to display information
     setMarkerTooltip(callback) {
         this.#tooltipText = callback;
@@ -211,11 +208,6 @@ try {
          Longitude: ${d.longitude}<br>
          Latitude: ${d.latitude}`
     );
-    // Example click callback
-    fishMap.setClickMarker(d => {
-        console.log("Clicked marker:", d);
-    });
-
  //Catches exception if no data is found
 } catch (error) {
     console.error("Error loading fish location data:", error);
