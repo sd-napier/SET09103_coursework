@@ -3,41 +3,53 @@
 {% block content %}
 <h2 class="page-heading">Dashboards</h2>
 
+<!-- Flash message for any databse connection errors -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="flash-message {{category}}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
 <!-- Dashboard information -->
 <div class="container">
     <!-- Dashboard navigation buttons -->
     <div class="Buttons">
-        <a href="{{ url_for('dashboards', chart='diversity') }}">
+        <a href="{{url_for('dashboards', chart='diversity')}}">
             <button>Species Diversity</button>
         </a>
-        <a href="{{ url_for('dashboards', chart='map') }}">
+        <a href="{{url_for('dashboards', chart='map')}}">
             <button>Fish Distribution</button>
         </a>
     </div>
     <div class ="Sidebar">
-    <aside>
-        <h4>Information</h4>
-        <p>
-            This page shows two charts, both of which are available on
-            the left-hand side as button options. One is a stacked bar
-            chart showing the different species and numbers across
-            monitoring sites locations, and the other is a map chart
-            showing the monitoring locations, and coordinates along
-            with species at each.<br>
-            Each chart data point, either the bars or the circle markers,<br>
-            can be hovered over for more information
-        </p>
-    </aside>
+        <aside>
+            <h4>Information</h4>
+            <p>
+                This page shows two charts, both of which are available on
+                the left-hand side as button options. One is a stacked bar
+                chart showing the different species and numbers across
+                monitoring sites locations, and the other is a map chart
+                showing the monitoring locations, and coordinates along
+                with species at each.<br>
+                Each chart data point, either the bars or the circle markers,<br>
+                can be hovered over for more information
+            </p>
+        </aside>
     </div>
     <!-- Selected chart -->
     <div class="Content">
         {% if chart == "diversity" %}
             <div id="stacked_chart"></div>
-            <script src="{{ url_for('static', filename='libs/d3.v7.min.js') }}"></script>
-            <script src="{{ url_for('static', filename='libs/popper.v2.min.js') }}"></script>
-            <script src="{{ url_for('static', filename='libs/tippy.v6.min.js') }}">
+            <script src="{{url_for('static', filename='libs/d3.v7.min.js')}}">
             </script>
-            <script type="module" src="{{ url_for('static', filename='scripts/stacked_chart.js') }}">
+            <script src="{{url_for('static', filename='libs/popper.v2.min.js')}}">
+            </script>
+            <script src="{{url_for('static', filename='libs/tippy.v6.min.js')}}">
+            </script>
+            <script type="module" src="{{ url_for('static', filename='scripts/stacked_chart.js')}}">
             </script>
         {% elif chart == "map" %}
             <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.css">
@@ -48,15 +60,17 @@
                     }
                 }
             </script>
-            <div id="chart"></div>
-            <script src="{{ url_for('static', filename='libs/d3.v7.min.js') }}">
+            <div id="chart">
+            </div>
+            <script src="{{url_for('static', filename='libs/d3.v7.min.js')}}">
             </script>
-            <script src="{{ url_for('static', filename='libs/popper.v2.min.js') }}">
+            <script src="{{url_for('static', filename='libs/popper.v2.min.js')}}">
             </script>
-            <script src="{{ url_for('static', filename='libs/tippy.v6.min.js') }}">
+            <script src="{{url_for('static', filename='libs/tippy.v6.min.js')}}">
             </script>
-            <script type="module" src="{{ url_for('static', filename='scripts/maps.js') }}">
+            <script type="module" src="{{url_for('static', filename='scripts/maps.js')}}">
             </script>
-    </div>
         {% endif %}
+    </div>
+</div>
 {% endblock %}

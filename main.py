@@ -1,4 +1,4 @@
-from flask import Flask, g, url_for, render_template, request, jsonify
+from flask import Flask, g, url_for, render_template, request, jsonify, flash
 from pyproj import Transformer
 from logging.handlers import RotatingFileHandler
 
@@ -10,46 +10,42 @@ import configparser
 import logging
 
 
+app = Flask(__name__)
+app.secret_key = 'y5de1b65b9aac2d1d128abb1a795fa46b18ad0a2d873d88dc202ac593a55676c8ad'
+
+#Database connector for dashboards and dataset export
 def connect_to_db():
     try:
         database_location = "var/database.db"
         conn = sqlite3.connect(database_location)
-    except:
-        flash("Could not connect to database")
-    return conn
+        return conn
+    except error:
+        flash("Could not connect to the database.", "error")
+        app.logger.error("Database connection failed: %s", error)
+        return None
 
-app = Flask(__name__)
-app.secret_key = 'y5de1b65b9aac2d1d128abb1a795fa46b18ad0a2d873d88dc202ac593a55676c8ad'
-
+#Index page route
 @app.route("/")
 def root():
     this_route = url_for('root')
     app.logger.info(this_route)
     return render_template("index.html")
 
-
+#Dashboards page route
 @app.route("/dashboards")
 def dashboards():
     this_route = url_for('dashboards')
-    app.logger.info(this_route)
+    app.logger.info(t"Dashboard page requested")
     chart = request.args.get("chart", "diversity")
+    app.logger.info("Selected dashboard chart: " + chart)
     return render_template("dashboards.html", chart=chart)
 
-@app.route("/dashboards/map")
-def dashboards_map():
-    this_route = url_for('dashboards_map')
+#Dataset export route
+@app.route("/dataset-export")
+def export():
+    this_route = url_for('export')
     app.logger.info(this_route)
-    return render_template("map.html")
-
-
-@app.route("/dataset-upload")
-def upload():
-    return render_template("upload.html")
-
-
-@app.route("/dataset-search")
-def search():
-    return render_template("search.html")
+    return render_template("export.html")
 
 #API that returns joined species diversity data
 @app.route("/apis/diversity", methods=['GET'])
@@ -83,7 +79,6 @@ def get_diversity():
 @app.route("/apis/get_locations", methods=['GET'])
 def get_locations():
     conn = connect_to_db()
-
     query = """
         SELECT
             sites.SITE_ID,
@@ -120,36 +115,39 @@ def get_locations():
     return jsonify(json_location_data)
 
 
-#Pulled from Lab 5 (attributed to Dr Simon Wells)
-def init(app):
+#Pulled from Lab 5 (attributed to Dr Simon Wells). Meaningful production logging
+def init (app):
     config = configparser.ConfigParser()
-    try:
+    try :
         config_location = "etc/logging.cfg"
         config.read(config_location)
+        app.config['DEBUG'] = config.get("config","debug")
+        app.config['ip_address'] = config.get("config", "ip_address")
+        app.config['port'] = config.get("config", "port")
+        app.config['url'] = config.get("config", "url")
         app.config['log_file'] = config.get("logging", "name")
         app.config['log_location'] = config.get("logging", "location")
         app.config['log_level'] = config.get("logging", "level")
-    except:
-        print("Could not read configs from: ", config_location)
+    except :
+        print ("Could not read configs from: ", config_location)
+init (app)
 
+#Handles log rotation
 def logs(app):
     log_pathname = app.config['log_location'] + app.config['log_file']
-
     file_handler = RotatingFileHandler(
         log_pathname,
         maxBytes=1024 * 1024 * 10,
-        backupCount=1024
+        backupCount=10
     )
-
     file_handler.setLevel(app.config['log_level'])
-
     formatter = logging.Formatter(
         "%(levelname)s | %(asctime)s | %(module)s | %(funcName)s | %(message)s"
     )
-
     file_handler.setFormatter(formatter)
     app.logger.setLevel(app.config['log_level'])
     app.logger.addHandler(file_handler)
 
+#Initalises logging and rotation of log files
 init(app)
 logs(app)
