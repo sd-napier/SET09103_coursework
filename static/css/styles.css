@@ -281,8 +281,7 @@ a {
 }
 
 
-/* Content containers, needs refactoring since
-   it's pulled from earlier SET08101 project, won't be using same containers here */
+/* Content from here onwards is pulled from earlier SET08101 project in 2nd year, may come in useful for Dataset Search page */
 
 .results-container {
     max-width: 900px;
@@ -347,7 +346,8 @@ table th {
 }
 
 
-/* Forms, probably needs changing too*/
+
+/* Form CSS pulled in from SET08101 project done last year*/
 
 form {
     width: 100%;
