@@ -20,7 +20,7 @@ As such, the steps to follow are:
 5. Once in there, type `uv sync`. This should synchronise/install the prerequisite libraries (pyproj and pandas), and also install Flask
 6. Change directory again, this time going into the newly created `.venv` folder, which by default on Mac and Linux will be hidden. To do this, type `cd .venv/bin`. Note: if you need to verify it exists, enable "Show hidden files" in your file manager
 7. Once in the `bin` directory, type `source activate`, or `source activate.fish` *only* if you are using the Fish shell
-8. You should now see an appended `(venv)` tag in your terminal, on the left of terminal prompt. This means you've successfully activated the virtual environment needed to run the web application
+8. You should now see an appended `(set09103-coursework)` tag in your terminal, on the left of terminal prompt. This means you've successfully activated the virtual environment needed to run the web application
 9. Now change two directory levels up. On Linux and Mac, this involves typing `cd ../../`. This should bring you back into the project root folder, i.e. SET09103_coursework
 10. At this point, run the following command in the terminal to get the project running/get the web app running: `uv run flask --app main run`. If you need debug information (which I recommend), run it with `uv run flask --app main run --debug`
 11. The app should now be running, and you can access it by opening a browser of your choice (although I recommend a Chrome-based one such as Brave, Vivaldi, Chrome/Chromium), and typing `http://localhost:5000` in the address bar
