@@ -18,7 +18,7 @@ As such, the steps to follow are:
 3. Install UV on your system, instructions can be found here [here](https://docs.astral.sh/uv/getting-started/installation/#__tabbed_1_1)
 4. Once UV is installed, from the terminal/command line change directory into the extracted project folder. On Mac and Linux (assuming a user name of "Simon" and the folder is in the Home directory, this would be along the lines of `cd /home/Simon/SET09103_coursework-master`
 5. Once in there, type `uv venv env`. This will create the virtual environment required to run the project.
-6. While you're still in the project root folder, enter the following command and hit enter: `uv add pandas pyproj`
+6. While you're still in the project root folder, enter the following command and hit enter: `uv add pandas pyproj flask`
 7. Change directory again, this time going into the newly created `env` folder, which by default on Mac and Linux will be hidden. To do this, type `cd env/bin`
 8. Once in the `bin` directory, type `source activate`, or `source activate.fish` *only* if you are using the Fish shell
 9. You should now see an appended `(env)` tag in your terminal, on the left of terminal prompt. This means you've successfully activated the virtual environment needed to run the web application
