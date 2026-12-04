@@ -29,3 +29,6 @@ As such, the steps to follow are:
 
 ###### Side note
 There is a Python file called "initial_ingest.py" in the root folder. This was created to ingest the datasheets (.csv files) provided as part of the coursework, transform them into SQL, automatically create the database tables/columns corresponding to the datasheet columns, and populate the tables, such that the dashboards in the site have data to pull from the database via API endpoints.
+
+If the dashboards are not showing on the Dashboards page, the likelihood is that the database table are corrupted.
+This is where the file comes in handy, go to the root folder of the project and type `uv run python initial_ingest.py`
