@@ -588,3 +588,10 @@ INFO | 2026-12-02 18:15:13,606 | main | dashboards | Template(strings=('Dashboar
 INFO | 2026-12-02 18:15:13,606 | main | dashboards | Selected dashboard chart: diversity
 INFO | 2026-12-02 18:16:00,485 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
 INFO | 2026-12-02 18:16:00,485 | main | dashboards | Selected dashboard chart: map
+INFO | 2026-12-04 09:56:08,892 | main | root | /
+INFO | 2026-12-04 09:56:10,752 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
+INFO | 2026-12-04 09:56:10,752 | main | dashboards | Selected dashboard chart: diversity
+INFO | 2026-12-04 09:57:01,742 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
+INFO | 2026-12-04 09:57:01,742 | main | dashboards | Selected dashboard chart: diversity
+INFO | 2026-12-04 09:58:45,380 | main | dashboards | Template(strings=('Dashboard page requested',), interpolations=())
+INFO | 2026-12-04 09:58:45,380 | main | dashboards | Selected dashboard chart: diversity

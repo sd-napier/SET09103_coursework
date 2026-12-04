@@ -23,6 +23,9 @@
         <a href="{{url_for('dashboards', chart='map')}}">
             <button>Fish Distribution</button>
         </a>
+        <a href="{{ url_for('download_database') }}">
+            <button type="button">Download Database</button>
+        </a>
     </div>
     <div class ="Sidebar">
         <aside>
@@ -33,9 +36,12 @@
                 chart showing the different species and numbers across
                 monitoring sites locations, and the other is a map chart
                 showing the monitoring locations, and coordinates along
-                with species at each.<br>
-                Each chart data point, either the bars or the circle markers,<br>
-                can be hovered over for more information
+                with species at each.
+                Each chart data point, either the bars or the circle markers,
+                can be hovered over for more information.
+                <p>
+                Additionally, if you wish to see all the database records/see what data is populating the dashboards, please click on the "Download Database" button. This will download all the data in .json format.
+                </p>
             </p>
         </aside>
     </div>

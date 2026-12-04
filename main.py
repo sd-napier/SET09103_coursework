@@ -1,4 +1,4 @@
-from flask import Flask, g, url_for, render_template, request, jsonify, flash
+from flask import Flask, g, url_for, render_template, request, jsonify, flash, Response
 from pyproj import Transformer
 from logging.handlers import RotatingFileHandler
 
@@ -18,7 +18,7 @@ def connect_to_db():
         database_location = "var/database.db"
         conn = sqlite3.connect(database_location)
         return conn
-    except error:
+    except sqlite3.Error as error:
         flash("Could not connect to the database.", "error")
         app.logger.error("Database connection failed: %s", error)
         return None
@@ -106,6 +106,60 @@ def get_locations():
         row['latitude'] = lat
         row['longitude'] = lon
     return jsonify(json_location_data)
+
+
+# Route to download the complete database contents as a JSON file
+@app.route("/download/database")
+def download_database():
+    # Connect to the SQLite database
+    conn = connect_to_db()
+    if conn is None:
+        return "Database connection failed", 500
+    try:
+        # Get all user-created table names from the database
+        cursor = conn.cursor()
+        cursor.execute("""
+            SELECT name
+            FROM sqlite_master
+            WHERE type = 'table'
+            AND name NOT LIKE 'sqlite_%'
+            ORDER BY name
+        """)
+        tables = cursor.fetchall()
+        # Create a dictionary to store all database contents
+        database_data = {}
+        # Loop through every table
+        for table in tables:
+            table_name = table[0]
+            # Safely quote the table name for the SQL query
+            safe_table_name = '"' + table_name.replace('"', '""') + '"'
+            cursor.execute(f"SELECT * FROM {safe_table_name}")
+            # Retrieve the column names
+            columns = [description[0] for description in cursor.description]
+            # Retrieve all records
+            records = cursor.fetchall()
+            # Convert each record into a dictionary
+            database_data[table_name] = [
+                dict(zip(columns, row))
+                for row in records
+            ]
+        # Convert the database dictionary into formatted JSON
+        json_data = json.dumps(database_data, indent=4)
+        # Return the JSON as a downloadable file
+        return Response(
+            json_data,
+            mimetype="application/json",
+            headers={
+                "Content-Disposition":
+                    "attachment; filename=fish_survey_database.json"
+            }
+        )
+    except sqlite3.Error as error:
+        app.logger.error("Database export failed: %s", error)
+        return "Could not export database contents", 500
+
+    finally:
+        conn.close()
 
 
 #Pulled from Lab 5 (attributed to Dr Simon Wells). Meaningful production logging
